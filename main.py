@@ -2,10 +2,10 @@ from the_thanh_vien import (
     make_members,
     normalize_phone,
     find_member,
-    register_member,
+    register,
     add_points,
-    redeem_points,
-    cancel_member
+    redeem,
+    cancel
 )
 
 def show_menu():
@@ -33,26 +33,34 @@ def main():
 
             elif choice == "2":
                 phone = input("Số điện thoại: ")
-                phone = register_member(members, phone)
+                phone = register(members, phone)
                 print(f"Đã đăng ký {phone}, điểm: 0")
 
             elif choice == "3":
                 phone = input("Số điện thoại: ")
-                amount = int(input("Số tiền hóa đơn: "))
+                amount_text = input("Số tiền hóa đơn: ").strip()
+                try:
+                    amount = int(amount_text)
+                except ValueError:
+                    raise ValueError("Số tiền phải là số nguyên từ 1000 trở lên")
                 phone = normalize_phone(phone)
                 points = add_points(members, phone, amount)
                 print(f"Đã tích điểm. Số điểm hiện tại: {points}")
 
             elif choice == "4":
                 phone = input("Số điện thoại: ")
-                points = int(input("Số điểm muốn đổi: "))
+                points_text = input("Số điểm muốn đổi: ").strip()
+                try:
+                    points = int(points_text)
+                except ValueError:
+                    raise ValueError("Số điểm đổi phải là số nguyên dương")
                 phone = normalize_phone(phone)
-                remaining = redeem_points(members, phone, points)
+                remaining = redeem(members, phone, points)
                 print(f"Đổi điểm thành công. Còn lại: {remaining} điểm")
 
             elif choice == "5":
                 phone = input("Số điện thoại: ")
-                phone = cancel_member(members, phone)
+                phone = cancel(members, phone)
                 print(f"Đã hủy thẻ thành viên {phone}")
 
             elif choice == "6":

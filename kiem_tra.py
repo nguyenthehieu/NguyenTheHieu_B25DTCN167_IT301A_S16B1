@@ -5,10 +5,10 @@ import time
 from the_thanh_vien import (
     make_members,
     find_member,
-    register_member,
+    register,
     add_points,
-    redeem_points,
-    cancel_member
+    redeem,
+    cancel
 )
 
 def test_chuc_nang():
@@ -18,17 +18,17 @@ def test_chuc_nang():
     assert len(members) == 4
     assert find_member(members, "0912 345 678") == 120
 
-    register_member(members, "0977.888.999")
+    register(members, "0977.888.999")
     assert members["0977888999"] == 0
 
     add_points(members, "0977889999", 5000) if False else None
     add_points(members, "0977.888.999", 5000)
     assert members["0977888999"] == 5
 
-    redeem_points(members, "0977889999", 2)
+    redeem(members, "0977889999", 2)
     assert members["0977889999"] == 3
 
-    cancel_member(members, "0977889999")
+    cancel(members, "0977889999")
     assert "0977889999" not in members
 
     print("Mục 1: Kiểm tra chức năng - PASS")
@@ -57,7 +57,7 @@ def test_du_lieu_sai():
 
     # Đăng ký số đã tồn tại
     try:
-        register_member(members, "0912.345.678")
+        register(members, "0912.345.678")
         assert False
     except ValueError as error:
         assert str(error) == "Số điện thoại đã là thành viên"
@@ -73,14 +73,14 @@ def test_du_lieu_sai():
     # Số điểm đổi sai
     for points in [0, -1, 1.5, "abc"]:
         try:
-            redeem_points(members, "0912345678", points)
+            redeem(members, "0912345678", points)
             assert False
         except ValueError:
             pass
 
     # Đổi quá số điểm
     try:
-        redeem_points(members, "0912345678", 121)
+        redeem(members, "0912345678", 121)
         assert False
     except ValueError as error:
         assert str(error) == "Không đủ điểm (hiện có 120)"
@@ -94,12 +94,12 @@ def test_huy_the():
     """Kiểm tra thao tác với thẻ đã hủy."""
     members = make_members()
 
-    cancel_member(members, "0912345678")
+    cancel(members, "0912345678")
 
     for function, args in [
         (find_member, (members, "0912345678")),
         (add_points, (members, "0912345678", 5000)),
-        (redeem_points, (members, "0912345678", 10))
+        (redeem, (members, "0912345678", 10))
     ]:
         try:
             function(*args)
@@ -141,7 +141,8 @@ def test_cli():
         "4", "0977888999", "999",
         "5", "0977888999",
         "1", "0977888999",
-        "abc",
+        "3", "0912345678", "abc",
+        "4", "0912345678", "1.5",
         "6"
     ]
 
@@ -164,6 +165,8 @@ def test_cli():
         "Đổi điểm thành công. Còn lại: 3 điểm",
         "Đã hủy thẻ thành viên 0977888999",
         "Lỗi: Không có thành viên 0977888999",
+        "Lỗi: Số tiền phải là số nguyên từ 1000 trở lên",
+        "Lỗi: Số điểm đổi phải là số nguyên dương",
         "Số thành viên: 4"
     ]
 

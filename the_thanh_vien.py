@@ -11,7 +11,7 @@ def make_members():
         "0965432109": 500
     }
 
-def validate_phone(phone):
+def check_phone(phone):
     """Kiểm tra số điện thoại hợp lệ."""
     phone = normalize_phone(phone)
 
@@ -24,7 +24,7 @@ def find_member(members, phone):
     """Tra cứu điểm thành viên."""
     phone = normalize_phone(phone)
 
-    if not validate_phone(phone):
+    if not check_phone(phone):
         raise ValueError("Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0")
 
     if phone not in members:
@@ -32,11 +32,11 @@ def find_member(members, phone):
 
     return members[phone]
 
-def register_member(members, phone):
+def register(members, phone):
     """Đăng ký thành viên mới với 0 điểm."""
     phone = normalize_phone(phone)
 
-    if not validate_phone(phone):
+    if not check_phone(phone):
         raise ValueError("Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0")
 
     if phone in members:
@@ -49,7 +49,7 @@ def add_points(members, phone, amount):
     """Tích điểm theo số tiền hóa đơn."""
     phone = normalize_phone(phone)
 
-    if not validate_phone(phone):
+    if not check_phone(phone):
         raise ValueError("Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0")
 
     if phone not in members:
@@ -63,11 +63,11 @@ def add_points(members, phone, amount):
 
     return members[phone]
 
-def redeem_points(members, phone, points):
+def redeem(members, phone, points):
     """Đổi điểm thành viên."""
     phone = normalize_phone(phone)
 
-    if not validate_phone(phone):
+    if not check_phone(phone):
         raise ValueError("Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0")
 
     if phone not in members:
@@ -82,11 +82,11 @@ def redeem_points(members, phone, points):
     members[phone] -= points
     return members[phone]
 
-def cancel_member(members, phone):
+def cancel(members, phone):
     """Hủy thẻ thành viên."""
     phone = normalize_phone(phone)
 
-    if not validate_phone(phone):
+    if not check_phone(phone):
         raise ValueError("Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0")
 
     if phone not in members:
